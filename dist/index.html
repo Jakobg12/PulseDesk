@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseDesk</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>PulseDesk</h1>
+      </div>
+      <span class="subtitle">Мониторинг системы в реальном времени</span>
+    </header>
+
+    <section class="gauges">
+      <div class="gauge-card" id="card-cpu">
+        <svg viewBox="0 0 120 120" class="gauge">
+          <circle class="gauge-track" cx="60" cy="60" r="52"></circle>
+          <circle class="gauge-value" cx="60" cy="60" r="52"></circle>
+        </svg>
+        <div class="gauge-label">
+          <div class="gauge-percent" id="cpu-percent">0%</div>
+          <div class="gauge-name">CPU</div>
+        </div>
+      </div>
+
+      <div class="gauge-card" id="card-ram">
+        <svg viewBox="0 0 120 120" class="gauge">
+          <circle class="gauge-track" cx="60" cy="60" r="52"></circle>
+          <circle class="gauge-value" cx="60" cy="60" r="52"></circle>
+        </svg>
+        <div class="gauge-label">
+          <div class="gauge-percent" id="ram-percent">0%</div>
+          <div class="gauge-name">RAM</div>
+        </div>
+      </div>
+
+      <div class="gauge-card" id="card-disk">
+        <svg viewBox="0 0 120 120" class="gauge">
+          <circle class="gauge-track" cx="60" cy="60" r="52"></circle>
+          <circle class="gauge-value" cx="60" cy="60" r="52"></circle>
+        </svg>
+        <div class="gauge-label">
+          <div class="gauge-percent" id="disk-percent">0%</div>
+          <div class="gauge-name">Диск</div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-title">Сеть</div>
+        <div class="metric-value" id="net-value">0 КБ/с</div>
+        <canvas id="net-chart" width="220" height="60"></canvas>
+      </div>
+    </section>
+
+    <section class="charts">
+      <div class="chart-card">
+        <div class="chart-title">CPU, %</div>
+        <canvas id="cpu-chart" width="600" height="120"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">RAM, %</div>
+        <canvas id="ram-chart" width="600" height="120"></canvas>
+      </div>
+    </section>
+
+    <section class="processes">
+      <div class="processes-title">Топ процессов по CPU</div>
+      <table id="process-table">
+        <thead>
+          <tr>
+            <th>Процесс</th>
+            <th>PID</th>
+            <th>CPU, %</th>
+            <th>Память</th>
+          </tr>
+        </thead>
+        <tbody id="process-body"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
